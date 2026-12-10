@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="600" height="342" viewBox="0 0 600 342" role="img" aria-label="Aurelien Shopify theme guide">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0C1224"/><stop offset="1" stop-color="#070B16"/></linearGradient>
+<linearGradient id="card" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#121A33"/><stop offset="1" stop-color="#0E1428"/></linearGradient>
+<linearGradient id="acc" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#47C5FB"/><stop offset=".5" stop-color="#8B7CFF"/><stop offset="1" stop-color="#95BF47"/></linearGradient>
+<linearGradient id="edge" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".4" stop-color="#fff" stop-opacity=".05"/><stop offset="1" stop-color="#fff" stop-opacity=".12"/></linearGradient>
+<linearGradient id="sh" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".06"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#fff" fill-opacity=".06"/></pattern>
+
+<style>
+.s{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Helvetica,Arial,sans-serif} .m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.fl{animation:fl 7s ease-in-out infinite} .fl2{animation:fl 9s ease-in-out infinite reverse}
+@keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.drift{animation:drift 14s ease-in-out infinite}
+@keyframes drift{0%,100%{transform:translate(0,0)}50%{transform:translate(40px,-25px)}}
+.in{opacity:0;animation:in 1s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.d1{animation-delay:.1s}.d2{animation-delay:.3s}.d3{animation-delay:.5s}.d4{animation-delay:.7s}.d5{animation-delay:.9s}
+.pulse{animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+.shine{animation:shine 6s ease-in-out infinite}
+@keyframes shine{0%{transform:translateX(-400px)}60%,100%{transform:translateX(1400px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;opacity:1!important}}
+</style>
+</defs>
+<clipPath id="clip"><rect width="600" height="342" rx="32"/></clipPath><g clip-path="url(#clip)"><rect width="600" height="342" fill="url(#card)"/><rect width="600" height="342" fill="url(#dots)"/><radialGradient id="ag" cx="1" cy="1" r="1"><stop offset="0" stop-color="#F5B454" stop-opacity=".24"/><stop offset="1" stop-color="#F5B454" stop-opacity="0"/></radialGradient><rect width="600" height="342" fill="url(#ag)"/><rect x="30" y="34" width="72" height="72" rx="20" fill="#F5B454" fill-opacity=".14" stroke="#F5B454" stroke-opacity=".45"/><text x="66" y="84" text-anchor="middle" font-family="Georgia,serif" font-size="40" font-style="italic" fill="#F5B454">A</text><text x="122" y="74" class="s" font-size="40" font-weight="800" letter-spacing="-1" fill="#EEF2FF">Aurelien</text><text x="123" y="104" class="m" font-size="18" fill="#F5B454">SHOPIFY THEME · GUIDE</text><text x="30" y="170" class="s" font-size="24" fill="#9AA6C6">A premium storefront theme, with public</text><text x="30" y="204" class="s" font-size="24" fill="#9AA6C6">setup docs and a support form for</text><text x="30" y="238" class="s" font-size="24" fill="#9AA6C6">merchants.</text><text x="30" y="302" class="s" font-size="22" font-weight="600" fill="#EEF2FF">Read the guide →</text></g><rect x=".75" y=".75" width="598.5" height="340.5" rx="32" fill="none" stroke="url(#edge)" stroke-width="1.5"/>
+</svg>

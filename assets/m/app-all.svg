@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="400" height="460" viewBox="0 0 400 460" role="img" aria-label="See all apps on my portfolio">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0C1224"/><stop offset="1" stop-color="#070B16"/></linearGradient>
+<linearGradient id="card" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#121A33"/><stop offset="1" stop-color="#0E1428"/></linearGradient>
+<linearGradient id="acc" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#47C5FB"/><stop offset=".5" stop-color="#8B7CFF"/><stop offset="1" stop-color="#95BF47"/></linearGradient>
+<linearGradient id="edge" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".4" stop-color="#fff" stop-opacity=".05"/><stop offset="1" stop-color="#fff" stop-opacity=".12"/></linearGradient>
+<linearGradient id="sh" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".06"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#fff" fill-opacity=".06"/></pattern>
+
+<style>
+.s{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Helvetica,Arial,sans-serif} .m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.fl{animation:fl 7s ease-in-out infinite} .fl2{animation:fl 9s ease-in-out infinite reverse}
+@keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.drift{animation:drift 14s ease-in-out infinite}
+@keyframes drift{0%,100%{transform:translate(0,0)}50%{transform:translate(40px,-25px)}}
+.in{opacity:0;animation:in 1s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.d1{animation-delay:.1s}.d2{animation-delay:.3s}.d3{animation-delay:.5s}.d4{animation-delay:.7s}.d5{animation-delay:.9s}
+.pulse{animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+.shine{animation:shine 6s ease-in-out infinite}
+@keyframes shine{0%{transform:translateX(-400px)}60%,100%{transform:translateX(1400px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;opacity:1!important}}
+</style>
+</defs>
+<clipPath id="clip"><rect width="400" height="460" rx="32"/></clipPath><g clip-path="url(#clip)"><rect width="400" height="460" fill="url(#card)"/><rect width="400" height="460" fill="url(#dots)"/><radialGradient id="x" cx="0" cy="1" r="1.1"><stop offset="0" stop-color="#8B7CFF" stop-opacity=".4"/><stop offset="1" stop-color="#8B7CFF" stop-opacity="0"/></radialGradient><rect width="400" height="460" fill="url(#x)"/><circle cx="98" cy="106" r="58" fill="#fff" fill-opacity=".05" stroke="url(#acc)" stroke-width="3"/><path d="M80 124 l36 -36 M88 88 h28 v28" stroke="#EEF2FF" stroke-width="4.5" fill="none" stroke-linecap="round"/><text x="32" y="240" class="s" font-size="40" font-weight="800" letter-spacing="-1" fill="#EEF2FF">See every</text><text x="32" y="286" class="s" font-size="40" font-weight="800" letter-spacing="-1" fill="#EEF2FF">app with</text><text x="32" y="332" class="s" font-size="40" font-weight="800" letter-spacing="-1" fill="url(#acc)">screenshots</text><text x="32" y="414" class="s" font-size="20" fill="#9AA6C6">Portfolio →</text></g><rect x=".75" y=".75" width="398.5" height="458.5" rx="32" fill="none" stroke="url(#edge)" stroke-width="1.5"/>
+</svg>

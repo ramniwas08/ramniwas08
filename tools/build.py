@@ -453,4 +453,255 @@ def cta():
     write("cta.svg", svg_doc(W, H, b, "Got an app or a Shopify store in mind? Chat on WhatsApp", defs))
 
 
+# =====================================================================
+# MOBILE VERSIONS  (served by <picture media="(max-width: 767px)">)
+# Designed on a 600px-wide canvas: on a ~360px phone that is ~0.6x,
+# so 22px text in these files reads as ~13px on screen.
+# =====================================================================
+MOUT = os.path.join(OUT, "m")
+os.makedirs(MOUT, exist_ok=True)
+
+
+def mwrite(name, content):
+    write(os.path.join("m", name), content)
+
+
+HERO_DEFS = f'''
+<radialGradient id="g1" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="{CYAN}" stop-opacity=".45"/><stop offset="1" stop-color="{CYAN}" stop-opacity="0"/></radialGradient>
+<radialGradient id="g2" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="{VIOLET}" stop-opacity=".45"/><stop offset="1" stop-color="{VIOLET}" stop-opacity="0"/></radialGradient>
+<radialGradient id="g3" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="{GREEN}" stop-opacity=".3"/><stop offset="1" stop-color="{GREEN}" stop-opacity="0"/></radialGradient>
+<linearGradient id="nameG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="{CYAN}"/><stop offset=".55" stop-color="{VIOLET}"/><stop offset="1" stop-color="{GREEN}"/></linearGradient>
+<linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset=".55" stop-color="{BG0}" stop-opacity="0"/><stop offset="1" stop-color="{BG0}" stop-opacity=".85"/></linearGradient>
+'''
+ROLE_CSS = """
+.role{opacity:0;animation:role 12s infinite}
+.r2{animation-delay:3s}.r3{animation-delay:6s}.r4{animation-delay:9s}
+@keyframes role{0%{opacity:0;transform:translateY(10px)}3%,22%{opacity:1;transform:none}25%,100%{opacity:0;transform:translateY(-10px)}}
+.caret{animation:blink 1s steps(1) infinite}@keyframes blink{50%{opacity:0}}
+"""
+
+
+def m_hero():
+    W, H = 600, 1010
+    photo = img_data(os.path.join(PUB, "ramniwas-saharan.jpg"), 520)
+    icons = ["ios-6758565065-icon.jpg", "android-com.watchcoins.watchcoins-icon.jpg",
+             "android-com.loot-hub.loot-hub-icon.jpg", "ios-6775130586-icon.jpg", "ios-6777655450-icon.jpg"]
+    defs = HERO_DEFS + ('<clipPath id="ph"><rect width="300" height="340" rx="30"/></clipPath>'
+                        '<clipPath id="ic"><rect width="72" height="72" rx="18"/></clipPath>')
+    b = f'<clipPath id="clip"><rect width="{W}" height="{H}" rx="30"/></clipPath><g clip-path="url(#clip)">'
+    b += f'<rect width="{W}" height="{H}" fill="url(#bg)"/><rect width="{W}" height="{H}" fill="url(#dots)"/>'
+    b += '<g class="drift"><circle cx="480" cy="120" r="300" fill="url(#g2)"/></g>'
+    b += '<g class="drift" style="animation-delay:-5s"><circle cx="60" cy="760" r="300" fill="url(#g1)"/></g>'
+    b += '<circle cx="520" cy="960" r="220" fill="url(#g3)"/>'
+    # photo
+    b += '<g transform="translate(150 50)"><g class="in d1">'
+    b += '<rect x="-7" y="-7" width="314" height="354" rx="36" fill="none" stroke="url(#nameG)" stroke-width="2.5"/>'
+    b += f'<g clip-path="url(#ph)"><image href="{photo}" x="-40" y="-6" width="380" height="440" preserveAspectRatio="xMidYMin slice"/>'
+    b += '<rect width="300" height="340" fill="url(#fade)"/></g></g></g>'
+    # flutter chip + shopify chip on the photo
+    b += f'<g transform="translate(44 96)"><g class="fl"><g class="in d3"><rect width="132" height="60" rx="18" fill="{CARD2}" fill-opacity=".95" stroke="#fff" stroke-opacity=".16"/>'
+    b += icon("flutter", 16, 16, 28) + f'<text x="54" y="38" class="s" font-size="18" font-weight="700" fill="{TEXT}">Flutter</text></g></g></g>'
+    b += f'<g transform="translate(418 290)"><g class="fl2"><g class="in d4"><rect width="140" height="60" rx="18" fill="{CARD2}" fill-opacity=".95" stroke="#fff" stroke-opacity=".16"/>'
+    b += icon("shopify", 16, 16, 28) + f'<text x="54" y="38" class="s" font-size="18" font-weight="700" fill="{TEXT}">Shopify</text></g></g></g>'
+    # copy
+    b += '<g class="s">'
+    b += f'''<g class="in d2"><rect x="166" y="424" width="268" height="44" rx="22" fill="#fff" fill-opacity=".05" stroke="#fff" stroke-opacity=".12"/>
+<circle class="pulse" cx="192" cy="446" r="6" fill="#3DDC84"/><text x="210" y="452" class="m" font-size="17" fill="{TEXT}">Open to freelance work</text></g>'''
+    b += f'<text class="in d2" x="300" y="548" text-anchor="middle" font-size="76" font-weight="800" letter-spacing="-3" fill="{TEXT}">Ramniwas</text>'
+    b += f'<text class="in d2" x="300" y="626" text-anchor="middle" font-size="76" font-weight="800" letter-spacing="-3" fill="url(#nameG)">Saharan</text>'
+    roles = ["Flutter apps for Android &amp; iOS", "Shopify apps, themes &amp; Liquid",
+             "Pixel-careful mobile UI", "Next.js &amp; Node for the web"]
+    b += '<g class="in d3">'
+    for i, r in enumerate(roles):
+        cls = "role" + (f" r{i+1}" if i else "")
+        b += f'<text class="{cls} m" x="300" y="680" text-anchor="middle" font-size="22" fill="{TEXT}"><tspan fill="{GREEN}">~/ </tspan>{r}</text>'
+    b += '</g>'
+    stats = [("5", "apps live"), ("2", "Android + iOS"), ("Shopify", "apps &amp; themes")]
+    b += '<g class="in d4">'
+    for i, (big, small) in enumerate(stats):
+        x = 30 + i * 186
+        b += f'<rect x="{x}" y="716" width="168" height="96" rx="20" fill="#fff" fill-opacity=".05" stroke="#fff" stroke-opacity=".1"/>'
+        b += f'<text x="{x+84}" y="760" text-anchor="middle" font-size="30" font-weight="800" fill="{TEXT}">{big}</text>'
+        b += f'<text x="{x+84}" y="790" text-anchor="middle" font-size="16" fill="{MUTED}">{small}</text>'
+    b += '</g>'
+    # app icons
+    b += f'<g class="in d5"><rect x="30" y="834" width="540" height="140" rx="24" fill="{CARD2}" fill-opacity=".9" stroke="#fff" stroke-opacity=".12"/>'
+    b += f'<text x="300" y="870" text-anchor="middle" font-size="17" fill="{MUTED}">Live on Google Play &amp; App Store  ·  Jaipur</text>'
+    for i, ic in enumerate(icons):
+        d = img_data(os.path.join(PUB, "store-assets", ic))
+        b += f'<g transform="translate({68 + i*96} 888)"><g clip-path="url(#ic)"><image href="{d}" width="72" height="72"/></g></g>'
+    b += '</g></g></g>'
+    b += f'<rect x=".75" y=".75" width="{W-1.5}" height="{H-1.5}" rx="30" fill="none" stroke="url(#edge)" stroke-width="1.5"/>'
+    mwrite("hero.svg", svg_doc(W, H, b, "Ramniwas Saharan, Flutter and Shopify developer in Jaipur", defs, ROLE_CSS))
+
+
+def m_buttons():
+    items = [("btn-portfolio.svg", "globe", CYAN, "Website"), ("btn-email.svg", "gmail", BRAND["gmail"], "Email"),
+             ("btn-whatsapp.svg", "whatsapp", BRAND["whatsapp"], "WhatsApp"),
+             ("btn-instagram.svg", "instagram", BRAND["instagram"], "Instagram")]
+    W = H = 200
+    for fname, ic, color, title in items:
+        b = frame(W, H, 32, dots=False)
+        b += f'<rect width="{W}" height="{H}" fill="{color}" fill-opacity=".07"/>'
+        b += f'<rect x="56" y="30" width="88" height="88" rx="26" fill="{color}" fill-opacity=".16" stroke="{color}" stroke-opacity=".4"/>'
+        if ic == "globe":
+            b += (f'<g transform="translate(76 50) scale(2)" fill="none" stroke="{color}" stroke-width="1.6">'
+                  '<circle cx="12" cy="12" r="10.5"/><ellipse cx="12" cy="12" rx="4.5" ry="10.5"/>'
+                  '<path d="M1.5 12h21M3.5 6.5h17M3.5 17.5h17"/></g>')
+        else:
+            b += icon(ic, 76, 50, 48, color)
+        b += f'<text x="100" y="166" text-anchor="middle" class="s" font-size="27" font-weight="700" fill="{TEXT}">{title}</text>'
+        b += frame_end(W, H, 32)
+        mwrite(fname, svg_doc(W, H, b, title))
+
+
+def m_headers():
+    items = [("h-apps.svg", "01", "SHIPPED", "Apps on the stores", "Built end to end in Flutter"),
+             ("h-shopify.svg", "02", "COMMERCE", "Shopify apps & themes", "Tools that help merchants sell more"),
+             ("h-stack.svg", "03", "TOOLKIT", "What I build with", "The stack I reach for every day"),
+             ("h-activity.svg", "04", "ACTIVITY", "Contribution graph", "Eaten daily by a very hungry snake")]
+    W, H = 600, 170
+    for fname, num, kicker, title, sub in items:
+        b = f'<text x="2" y="34" class="m" font-size="20" fill="{CYAN}" letter-spacing="3">{num} / {kicker}</text>'
+        b += f'<text x="0" y="98" class="s" font-size="50" font-weight="800" letter-spacing="-1.5" fill="{TEXT}">{e(title)}</text>'
+        b += f'<text x="2" y="142" class="s" font-size="24" fill="{MUTED}">{e(sub)}</text>'
+        mwrite(fname, svg_doc(W, H, b, title))
+
+
+def m_app_cards():
+    W, H = 400, 460
+    for slug, name, cat, ic, summary, stores, tone in APPS:
+        d = img_data(os.path.join(PUB, "store-assets", ic))
+        extra = ('<clipPath id="ic"><rect width="130" height="130" rx="34"/></clipPath>'
+                 f'<radialGradient id="tone" cx="1" cy="0" r="1.1"><stop offset="0" stop-color="{tone}" stop-opacity=".32"/>'
+                 f'<stop offset="1" stop-color="{tone}" stop-opacity="0"/></radialGradient>')
+        b = frame(W, H, 32)
+        b += f'<rect width="{W}" height="{H}" fill="url(#tone)"/><rect width="{W}" height="5" fill="{tone}"/>'
+        b += f'<g transform="translate(32 40)"><g clip-path="url(#ic)"><image href="{d}" width="130" height="130"/></g></g>'
+        b += f'<circle cx="{W-56}" cy="72" r="28" fill="#fff" fill-opacity=".07" stroke="#fff" stroke-opacity=".16"/>'
+        b += f'<path d="M{W-64} 80 l16 -16 M{W-60} 64 h12 v12" stroke="{TEXT}" stroke-width="3" fill="none" stroke-linecap="round"/>'
+        lines = wrap(name, 13)[:2]
+        y = 232
+        for line in lines:
+            b += f'<text x="32" y="{y}" class="s" font-size="38" font-weight="800" letter-spacing="-1" fill="{TEXT}">{e(line)}</text>'
+            y += 44
+        b += f'<text x="32" y="{y + 4}" class="m" font-size="18" fill="{tone}">{e(cat.split(" · ")[0].upper())}</text>'
+        x = 32
+        for st in stores:
+            ic2 = "googleplay" if st == "Google Play" else "apple"
+            label = "Play" if st == "Google Play" else "iOS"
+            w = 140
+            b += f'<rect x="{x}" y="380" width="{w}" height="50" rx="25" fill="#fff" fill-opacity=".08" stroke="#fff" stroke-opacity=".18"/>'
+            b += icon(ic2, x + 22, 393, 24, "#FFFFFF")
+            b += f'<text x="{x+56}" y="413" class="s" font-size="21" font-weight="700" fill="{TEXT}">{label}</text>'
+            x += w + 14
+        b += frame_end(W, H, 32)
+        mwrite(f"app-{slug}.svg", svg_doc(W, H, b, f"{name}: {summary}", extra))
+
+    b = frame(W, H, 32)
+    b += (f'<radialGradient id="x" cx="0" cy="1" r="1.1"><stop offset="0" stop-color="{VIOLET}" stop-opacity=".4"/>'
+          f'<stop offset="1" stop-color="{VIOLET}" stop-opacity="0"/></radialGradient><rect width="{W}" height="{H}" fill="url(#x)"/>')
+    b += f'<circle cx="98" cy="106" r="58" fill="#fff" fill-opacity=".05" stroke="url(#acc)" stroke-width="3"/>'
+    b += f'<path d="M80 124 l36 -36 M88 88 h28 v28" stroke="{TEXT}" stroke-width="4.5" fill="none" stroke-linecap="round"/>'
+    for i, (t, f) in enumerate([("See every", TEXT), ("app with", TEXT), ("screenshots", "url(#acc)")]):
+        b += f'<text x="32" y="{240 + i*46}" class="s" font-size="40" font-weight="800" letter-spacing="-1" fill="{f}">{t}</text>'
+    b += f'<text x="32" y="414" class="s" font-size="20" fill="{MUTED}">Portfolio →</text>'
+    b += frame_end(W, H, 32)
+    mwrite("app-all.svg", svg_doc(W, H, b, "See all apps on my portfolio"))
+
+
+def m_shopify():
+    W, H = 600, 880
+    shot = img_data(os.path.join(PUB, "packly-store.jpg"), 1000)
+    pk = img_data(os.path.join(PUB, "store-assets", "shopify-packly-2-icon.jpg"))
+    defs = ('<clipPath id="shot"><rect width="540" height="250" rx="22"/></clipPath><clipPath id="pki"><rect width="72" height="72" rx="20"/></clipPath>'
+            f'<radialGradient id="gg" cx="0" cy="1" r="1"><stop offset="0" stop-color="{GREEN}" stop-opacity=".3"/><stop offset="1" stop-color="{GREEN}" stop-opacity="0"/></radialGradient>')
+    b = frame(W, H, 32) + f'<rect width="{W}" height="{H}" fill="url(#gg)"/>'
+    b += f'<g transform="translate(30 30)"><g clip-path="url(#shot)"><image href="{shot}" width="540" height="250" preserveAspectRatio="xMidYMid slice"/></g></g>'
+    b += f'<g transform="translate(30 316)"><g clip-path="url(#pki)"><image href="{pk}" width="72" height="72"/></g></g>'
+    b += f'<text x="122" y="356" class="s" font-size="40" font-weight="800" letter-spacing="-1" fill="{TEXT}">Packly</text>'
+    b += f'<text x="123" y="386" class="m" font-size="18" fill="{GREEN}">SHOPIFY APP · BUNDLES</text>'
+    desc = "A bundle and pack builder for Shopify. Merchants set up fixed multipacks or let shoppers build their own pack, and average order value goes up."
+    for i, line in enumerate(wrap(desc, 42)):
+        b += f'<text x="30" y="{450 + i*34}" class="s" font-size="24" fill="{MUTED}">{e(line)}</text>'
+    y = 450 + len(wrap(desc, 42)) * 34 + 20
+    for f in ["Fixed multipacks", "Build-your-own packs", "Theme app blocks"]:
+        w = 36 + len(f) * 11.5
+        b += f'<rect x="30" y="{y}" width="{w:.0f}" height="46" rx="23" fill="{GREEN}" fill-opacity=".12" stroke="{GREEN}" stroke-opacity=".4"/>'
+        b += f'<text x="48" y="{y+30}" class="s" font-size="20" font-weight="600" fill="{GREEN}">{f}</text>'
+        y += 58
+    b += f'<text x="30" y="{y+40}" class="s" font-size="22" font-weight="600" fill="{TEXT}">View the app page →</text>'
+    H = y + 80
+    b = b.replace(f'height="{880}"', f'height="{H}"')
+    b += frame_end(W, H, 32)
+    mwrite("shop-packly.svg", svg_doc(W, H, b, "Packly, a Shopify bundle and multipack builder", defs))
+
+    W2 = 600
+    b = frame(W2, 1000, 32)
+    b += (f'<radialGradient id="ag" cx="1" cy="1" r="1"><stop offset="0" stop-color="{AMBER}" stop-opacity=".24"/>'
+          f'<stop offset="1" stop-color="{AMBER}" stop-opacity="0"/></radialGradient><rect width="{W2}" height="1000" fill="url(#ag)"/>')
+    b += f'<rect x="30" y="34" width="72" height="72" rx="20" fill="{AMBER}" fill-opacity=".14" stroke="{AMBER}" stroke-opacity=".45"/>'
+    b += f'<text x="66" y="84" text-anchor="middle" font-family="Georgia,serif" font-size="40" font-style="italic" fill="{AMBER}">A</text>'
+    b += f'<text x="122" y="74" class="s" font-size="40" font-weight="800" letter-spacing="-1" fill="{TEXT}">Aurelien</text>'
+    b += f'<text x="123" y="104" class="m" font-size="18" fill="{AMBER}">SHOPIFY THEME · GUIDE</text>'
+    desc = "A premium storefront theme, with public setup docs and a support form for merchants."
+    lines = wrap(desc, 42)
+    for i, line in enumerate(lines):
+        b += f'<text x="30" y="{170 + i*34}" class="s" font-size="24" fill="{MUTED}">{e(line)}</text>'
+    y = 170 + len(lines) * 34 + 30
+    b += f'<text x="30" y="{y}" class="s" font-size="22" font-weight="600" fill="{TEXT}">Read the guide →</text>'
+    H2 = y + 40
+    b = b.replace('height="1000"', f'height="{H2}"')
+    b += frame_end(W2, H2, 32)
+    mwrite("shop-aurelien.svg", svg_doc(W2, H2, b, "Aurelien Shopify theme guide"))
+
+
+def m_stack():
+    cols = [("Mobile", CYAN, [("flutter", "Flutter"), ("dart", "Dart"), ("firebase", "Firebase"),
+                              ("androidstudio", "Android"), ("swift", "Swift"), ("kotlin", "Kotlin")]),
+            ("Commerce", GREEN, [("shopify", "Shopify"), ("_liquid", "Liquid"), ("_polaris", "Polaris"),
+                                 ("graphql", "GraphQL"), ("_remix", "App Bridge"), ("figma", "Figma")]),
+            ("Web & tools", VIOLET, [("nextdotjs", "Next.js"), ("react", "React"), ("typescript", "TypeScript"),
+                                     ("nodedotjs", "Node.js"), ("tailwindcss", "Tailwind"), ("git", "Git")])]
+    W = 600
+    box_h = 72 + 2 * 140 + 10
+    H = 30 + len(cols) * (box_h + 20) + 10
+    b = frame(W, H, 32)
+    for ci, (title, color, items) in enumerate(cols):
+        y0 = 30 + ci * (box_h + 20)
+        b += f'<rect x="24" y="{y0}" width="552" height="{box_h}" rx="24" fill="#fff" fill-opacity=".025" stroke="#fff" stroke-opacity=".07"/>'
+        b += f'<circle cx="52" cy="{y0+38}" r="7" fill="{color}"/><text x="70" y="{y0+46}" class="s" font-size="26" font-weight="700" fill="{TEXT}">{e(title)}</text>'
+        for i, (ic, label) in enumerate(items):
+            r, c = divmod(i, 3)
+            tx, ty = 40 + c * 176, y0 + 72 + r * 140
+            b += f'<rect x="{tx}" y="{ty}" width="164" height="128" rx="20" fill="{CARD2}" stroke="#fff" stroke-opacity=".08"/>'
+            cx = tx + 82
+            if ic.startswith("_"):
+                glyph = {"_liquid": "{%", "_polaris": "P", "_remix": "AB"}[ic]
+                b += f'<text x="{cx}" y="{ty+66}" text-anchor="middle" class="m" font-size="36" font-weight="700" fill="{GREEN}">{e(glyph)}</text>'
+            else:
+                b += icon(ic, cx - 24, ty + 22, 48)
+            b += f'<text x="{cx}" y="{ty+106}" text-anchor="middle" class="s" font-size="21" fill="{MUTED}">{e(label)}</text>'
+    b += frame_end(W, H, 32)
+    mwrite("stack.svg", svg_doc(W, H, b, "Tech stack"))
+
+
+def m_cta():
+    W, H = 600, 470
+    defs = (f'<radialGradient id="c1" cx=".1" cy=".1" r=".9"><stop offset="0" stop-color="{CYAN}" stop-opacity=".35"/><stop offset="1" stop-color="{CYAN}" stop-opacity="0"/></radialGradient>'
+            f'<radialGradient id="c2" cx=".9" cy="1" r=".9"><stop offset="0" stop-color="{GREEN}" stop-opacity=".3"/><stop offset="1" stop-color="{GREEN}" stop-opacity="0"/></radialGradient>')
+    b = f'<clipPath id="clip"><rect width="{W}" height="{H}" rx="32"/></clipPath><g clip-path="url(#clip)">'
+    b += f'<rect width="{W}" height="{H}" fill="url(#bg)"/><rect width="{W}" height="{H}" fill="url(#c1)"/><rect width="{W}" height="{H}" fill="url(#c2)"/><rect width="{W}" height="{H}" fill="url(#dots)"/>'
+    b += f'<text x="300" y="70" text-anchor="middle" class="m" font-size="19" fill="{CYAN}" letter-spacing="3">LET\'S BUILD SOMETHING</text>'
+    for i, t in enumerate(["Got an app or a", "Shopify store", "in mind?"]):
+        b += f'<text x="300" y="{136 + i*58}" text-anchor="middle" class="s" font-size="52" font-weight="800" letter-spacing="-1.5" fill="{TEXT}">{t}</text>'
+    b += f'<text x="300" y="320" text-anchor="middle" class="s" font-size="23" fill="{MUTED}">I reply fastest on WhatsApp.</text>'
+    b += f'<rect x="120" y="356" width="360" height="72" rx="36" fill="{BRAND["whatsapp"]}"/>'
+    b += icon("whatsapp", 160, 376, 32, "#06210F")
+    b += f'<text x="206" y="402" class="s" font-size="25" font-weight="700" fill="#06210F">Chat on WhatsApp</text>'
+    b += f'</g><rect x=".75" y=".75" width="{W-1.5}" height="{H-1.5}" rx="32" fill="none" stroke="url(#edge)" stroke-width="1.5"/>'
+    mwrite("cta.svg", svg_doc(W, H, b, "Got an app or a Shopify store in mind? Chat on WhatsApp", defs))
+
+
 hero(); buttons(); headers(); app_cards(); shopify(); stack(); cta()
+m_hero(); m_buttons(); m_headers(); m_app_cards(); m_shopify(); m_stack(); m_cta()
