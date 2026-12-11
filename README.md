@@ -52,3 +52,16 @@
 <p align="center"><sub>
   <a href="mailto:ramniwassharan902@gmail.com">ramniwassharan902@gmail.com</a> · <a href="tel:+917424891134">+91 74248 91134</a> · <a href="https://instagram.com/ramniwas_s08">@ramniwas_s08</a> · Jaipur, India
 </sub></p>
+
+<p align="center"><sub>
+  <b>Ramniwas Saharan</b> · freelance software &amp; app developer for clients in India and worldwide:
+  <a href="https://ramniwas08.github.io/services/flutter-app-developer/">Flutter apps</a> ·
+  <a href="https://ramniwas08.github.io/services/shopify-developer/">Shopify developer</a> ·
+  <a href="https://ramniwas08.github.io/services/saas-developer/">SaaS developer</a> ·
+  <a href="https://ramniwas08.github.io/services/erp-software-developer/">ERP software</a> ·
+  <a href="https://ramniwas08.github.io/services/wordpress-developer/">WordPress</a> ·
+  <a href="https://ramniwas08.github.io/services/laravel-developer/">Laravel</a> ·
+  <a href="https://ramniwas08.github.io/developer/jaipur/">Jaipur</a> ·
+  <a href="https://ramniwas08.github.io/developer/churu/">Churu</a> ·
+  <a href="https://ramniwas08.github.io/developer/worldwide/">Remote, worldwide</a>
+</sub></p>
