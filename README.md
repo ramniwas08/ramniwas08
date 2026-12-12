@@ -1,4 +1,4 @@
-<a href="https://ramniwas08.github.io/"><picture><source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/ramniwas08/ramniwas08/main/assets/m/hero.svg"><img src="./assets/hero.svg" alt="Ramniwas Saharan: Flutter and Shopify developer in Jaipur. 5 apps live on Google Play and the App Store." width="100%"></picture></a>
+<a href="https://ramniwas08.github.io/"><picture><source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/ramniwas08/ramniwas08/main/assets/m/hero.svg"><img src="./assets/hero.svg" alt="Ramniwas Saharan: freelance software, app and Shopify developer from Sardarshahar, Churu, working in Jaipur. 5 apps live on Google Play and the App Store." width="100%"></picture></a>
 
 <p align="center">
   <a href="https://ramniwas08.github.io/"><picture><source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/ramniwas08/ramniwas08/main/assets/m/btn-portfolio.svg"><img src="./assets/btn-portfolio.svg" alt="Portfolio: ramniwas08.github.io" width="24%"></picture></a>
@@ -50,7 +50,7 @@
 <a href="https://wa.me/917424891134"><picture><source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/ramniwas08/ramniwas08/main/assets/m/cta.svg"><img src="./assets/cta.svg" alt="Got an app or a Shopify store in mind? Chat on WhatsApp" width="100%"></picture></a>
 
 <p align="center"><sub>
-  <a href="mailto:ramniwassharan902@gmail.com">ramniwassharan902@gmail.com</a> · <a href="tel:+917424891134">+91 74248 91134</a> · <a href="https://instagram.com/ramniwas_s08">@ramniwas_s08</a> · Jaipur, India
+  <a href="mailto:ramniwassharan902@gmail.com">ramniwassharan902@gmail.com</a> · <a href="tel:+917424891134">+91 74248 91134</a> · <a href="https://instagram.com/ramniwas_s08">@ramniwas_s08</a> · Sardarshahar, Churu (Rajasthan 331001) · Jaipur, India
 </sub></p>
 
 <p align="center"><sub>
@@ -62,6 +62,8 @@
   <a href="https://ramniwas08.github.io/services/wordpress-developer/">WordPress</a> ·
   <a href="https://ramniwas08.github.io/services/laravel-developer/">Laravel</a> ·
   <a href="https://ramniwas08.github.io/developer/jaipur/">Jaipur</a> ·
+  <a href="https://ramniwas08.github.io/software-developer-sardarshahar/">Sardarshahar</a> ·
   <a href="https://ramniwas08.github.io/developer/churu/">Churu</a> ·
+  <a href="https://ramniwas08.github.io/hi/">हिंदी</a> ·
   <a href="https://ramniwas08.github.io/developer/worldwide/">Remote, worldwide</a>
 </sub></p>
