@@ -37,6 +37,19 @@
 
 <br><br>
 
+<h3>Writing</h3>
+
+- [Our Shopify cart transform failed at 20 bundles in JavaScript. Rust made it 7x cheaper.](https://ramniwas08.github.io/blog/shopify-functions-javascript-to-rust/)
+- [Building TapCardo: a Flutter rewards app with Firebase](https://ramniwas08.github.io/blog/tapcardo-flutter-rewards-app/)
+- [WatchCoins and Loot Hub: why rewards belong in Cloud Functions](https://ramniwas08.github.io/blog/watchcoins-loot-hub-rewards-games/)
+- [School apps for Indian schools](https://ramniwas08.github.io/blog/school-apps-hrj-school-bani-dream-science/)
+- [Building Aurelien, a Shopify theme on Skeleton](https://ramniwas08.github.io/blog/aurelien-shopify-theme-skeleton/)
+- [A developer portfolio that updates itself from three app stores](https://ramniwas08.github.io/blog/self-updating-app-portfolio-github-actions/)
+
+<sub>All posts on <a href="https://ramniwas08.github.io/blog/">my blog</a> and <a href="https://dev.to/ramniwas_saharan">dev.to</a>.</sub>
+
+<br><br>
+
 <picture><source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/ramniwas08/ramniwas08/main/assets/m/h-activity.svg"><img src="./assets/h-activity.svg" alt="04 / Activity: Contribution graph" width="100%"></picture>
 
 <picture>
@@ -65,5 +78,9 @@
   <a href="https://ramniwas08.github.io/software-developer-sardarshahar/">Sardarshahar</a> ·
   <a href="https://ramniwas08.github.io/developer/churu/">Churu</a> ·
   <a href="https://ramniwas08.github.io/hi/">हिंदी</a> ·
-  <a href="https://ramniwas08.github.io/developer/worldwide/">Remote, worldwide</a>
+  <a href="https://ramniwas08.github.io/developer/worldwide/">Remote, worldwide</a> ·
+  <a href="https://ramniwas08.github.io/developer/usa/">USA</a> ·
+  <a href="https://ramniwas08.github.io/developer/uk/">UK</a> ·
+  <a href="https://ramniwas08.github.io/developer/uae/">UAE</a> ·
+  <a href="https://ramniwas08.github.io/blog/">Blog</a>
 </sub></p>
