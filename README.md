@@ -46,7 +46,7 @@
 - [Building Aurelien, a Shopify theme on Skeleton](https://ramniwas08.github.io/blog/aurelien-shopify-theme-skeleton/)
 - [A developer portfolio that updates itself from three app stores](https://ramniwas08.github.io/blog/self-updating-app-portfolio-github-actions/)
 
-<sub>All posts on <a href="https://ramniwas08.github.io/blog/">my blog</a> and <a href="https://dev.to/ramniwas_saharan">dev.to</a>.</sub>
+<sub>All posts on <a href="https://ramniwas08.github.io/blog/">my blog</a>, <a href="https://dev.to/ramniwas_saharan">dev.to</a>, <a href="https://ramniwas.hashnode.dev">Hashnode</a> and <a href="https://medium.com/@ramniwassharan902">Medium</a>.</sub>
 
 <br><br>
 
