@@ -2,7 +2,7 @@
 
 Usage: python3 -I tools/build.py <icons_dir> <portfolio_public_dir> <out_dir>
   icons_dir            simple-icons SVGs (flutter.svg, shopify.svg, ...)
-  portfolio_public_dir ramniwas08.github.io/public (photo + store-assets icons)
+  portfolio_public_dir ramniwas08.github.io repo public/ (photo + store-assets icons)
   out_dir              where the SVGs are written (assets/)
 """
 import base64, html, os, re, subprocess, sys, tempfile
@@ -179,7 +179,7 @@ def hero():
         b += f'<text x="{x+18}" y="392" font-size="26" font-weight="800" fill="{TEXT}">{big}</text>'
         b += f'<text x="{x+18}" y="417" font-size="13" fill="{MUTED}">{small}</text>'
     b += '</g>'
-    b += f'<text class="in d5" x="64" y="476" font-size="14" fill="{MUTED}">📍 Jaipur, India   ·   Flutter developer @ Axis Web Art   ·   ramniwas08.github.io</text>'
+    b += f'<text class="in d5" x="64" y="476" font-size="14" fill="{MUTED}">📍 Jaipur, India   ·   Flutter developer @ Axis Web Art   ·   ramniwas.in</text>'
     b += '</g>'
 
     # ---- right: portrait
@@ -231,7 +231,7 @@ def hero():
 # =====================================================================
 def buttons():
     items = [
-        ("btn-portfolio.svg", "globe", CYAN, "Portfolio", "ramniwas08.github.io"),
+        ("btn-portfolio.svg", "globe", CYAN, "Portfolio", "ramniwas.in"),
         ("btn-email.svg", "gmail", BRAND["gmail"], "Email", "Say hello"),
         ("btn-whatsapp.svg", "whatsapp", BRAND["whatsapp"], "WhatsApp", "+91 74248 91134"),
         ("btn-instagram.svg", "instagram", BRAND["instagram"], "Instagram", "@ramniwas_s08"),
@@ -332,7 +332,7 @@ def app_cards():
     b += f'<text x="30" y="70" class="m" font-size="13" fill="{CYAN}" letter-spacing="2">PORTFOLIO</text>'
     b += f'<text x="30" y="118" class="s" font-size="30" font-weight="800" letter-spacing="-1" fill="{TEXT}">See every app, with</text>'
     b += f'<text x="30" y="156" class="s" font-size="30" font-weight="800" letter-spacing="-1" fill="url(#acc)">screenshots &amp; details</text>'
-    b += f'<text x="30" y="204" class="s" font-size="15" fill="{MUTED}">ramniwas08.github.io  →</text>'
+    b += f'<text x="30" y="204" class="s" font-size="15" fill="{MUTED}">ramniwas.in  →</text>'
     b += f'<circle cx="{W-80}" cy="{H/2}" r="44" fill="#fff" fill-opacity=".05" stroke="url(#acc)" stroke-width="2"/>'
     b += f'<path d="M{W-92} {H/2+12} l24 -24 M{W-86} {H/2-12} h18 v18" stroke="{TEXT}" stroke-width="3" fill="none" stroke-linecap="round"/>'
     b += frame_end(W, H)
